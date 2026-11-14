@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:background="@color/white" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="10dp" android:baselineAligned="false">
+        <ImageButton android:id="@+id/backButton" style="@style/IconButton" android:src="@drawable/ic_back" android:contentDescription="@string/activity_settings_2_contentdescription" />
+        <TextView android:id="@+id/formTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/activity_settings_3_text" android:textColor="@color/ink" android:textSize="20sp" android:textStyle="bold" />
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:background="@drawable/bg_card" android:padding="18dp" android:orientation="vertical">
+                <TextView style="@style/CardTitle" android:text="@string/activity_settings_7_text" />
+                <Switch android:id="@+id/reminderSwitch" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="54dp" android:text="@string/activity_settings_8_text" android:textColor="@color/ink" android:textSize="15sp" />
+                <TextView style="@style/Body" android:layout_marginTop="9dp" android:text="@string/activity_settings_9_text" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:background="@drawable/bg_card" android:padding="18dp" android:orientation="vertical">
+                <TextView style="@style/CardTitle" android:text="@string/activity_settings_11_text" />
+                <TextView android:id="@+id/notificationState" style="@style/Body" android:layout_marginTop="9dp" android:text="@string/activity_settings_12_text" />
+                <Button android:id="@+id/notificationButton" style="@style/PrimaryButton" android:layout_marginTop="12dp" android:text="@string/activity_settings_13_text" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:background="@drawable/bg_card" android:padding="18dp" android:orientation="vertical">
+                <TextView style="@style/CardTitle" android:text="@string/activity_settings_15_text" />
+                <TextView android:id="@+id/exactState" style="@style/Body" android:layout_marginTop="9dp" android:text="@string/activity_settings_16_text" />
+                <Button android:id="@+id/exactButton" style="@style/SecondaryButton" android:layout_marginTop="12dp" android:text="@string/activity_settings_17_text" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:background="@drawable/bg_card" android:padding="18dp" android:orientation="vertical">
+                <TextView style="@style/CardTitle" android:text="@string/activity_settings_19_text" />
+                <TextView style="@style/Body" android:layout_marginTop="9dp" android:text="@string/activity_settings_20_text" />
+                <Button android:id="@+id/testNow" style="@style/SecondaryButton" android:layout_marginTop="12dp" android:text="@string/activity_settings_21_text" />
+                <Button android:id="@+id/testLater" style="@style/PrimaryButton" android:layout_marginTop="12dp" android:text="@string/activity_settings_22_text" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:background="@drawable/bg_card" android:padding="18dp" android:orientation="vertical">
+                <TextView style="@style/CardTitle" android:text="@string/activity_settings_24_text" />
+                <TextView style="@style/Body" android:layout_marginTop="9dp" android:text="@string/activity_settings_25_text" />
+                <Button android:id="@+id/exportButton" style="@style/SecondaryButton" android:layout_marginTop="12dp" android:text="@string/activity_settings_26_text" />
+                <Button android:id="@+id/importButton" style="@style/SecondaryButton" android:layout_marginTop="12dp" android:text="@string/activity_settings_27_text" />
+                <Button android:id="@+id/sampleButton" style="@style/SecondaryButton" android:layout_marginTop="12dp" android:text="@string/activity_settings_28_text" />
+            </LinearLayout>
+            <TextView style="@style/Body" android:layout_marginTop="9dp" android:text="@string/activity_settings_29_text" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

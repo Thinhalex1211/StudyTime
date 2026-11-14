@@ -1,0 +1,40 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:focusableInTouchMode="true">
+    <LinearLayout style="@style/ScreenTopBar">
+        <ImageButton android:id="@+id/backButton" style="@style/IconButton"
+            android:src="@drawable/ic_back" android:contentDescription="@string/action_back" />
+        <TextView android:id="@+id/reminderFormHeading" style="@style/ScreenTitle"
+            android:text="@string/reminder_add" />
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="18dp">
+            <LinearLayout style="@style/SectionCard">
+                <TextView style="@style/FieldLabel" android:layout_marginTop="0dp"
+                    android:labelFor="@id/reminderTitle" android:text="@string/reminder_title_label" />
+                <EditText android:id="@+id/reminderTitle" style="@style/FieldInput" android:maxLength="120"
+                    android:importantForAutofill="no" />
+                <TextView style="@style/FieldLabel" android:text="@string/reminder_when_label" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:baselineAligned="false">
+                    <Button android:id="@+id/reminderDate" style="@style/SecondaryButton" android:layout_width="0dp"
+                        android:layout_weight="1" android:layout_marginEnd="7dp"
+                        android:text="@string/activity_exam_form_15_text" />
+                    <Button android:id="@+id/reminderTime" style="@style/SecondaryButton" android:layout_width="0dp"
+                        android:layout_weight="1" android:layout_marginStart="7dp"
+                        android:text="@string/activity_exam_form_18_text" />
+                </LinearLayout>
+                <TextView style="@style/FieldLabel" android:labelFor="@id/reminderNote"
+                    android:text="@string/reminder_note_label" />
+                <EditText android:id="@+id/reminderNote" style="@style/FieldInput" android:inputType="textCapSentences|textMultiLine"
+                    android:gravity="top" android:minLines="3" android:maxLines="6" android:singleLine="false"
+                    android:maxLength="1000" android:importantForAutofill="no" />
+                <TextView android:id="@+id/reminderFeedback" style="@style/ErrorText" android:visibility="gone" />
+                <Button android:id="@+id/saveReminder" style="@style/PrimaryButton" android:layout_marginTop="18dp"
+                    android:text="@string/action_save" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

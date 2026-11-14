@@ -1,0 +1,46 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:focusableInTouchMode="true">
+    <LinearLayout style="@style/ScreenTopBar">
+        <ImageButton android:id="@+id/backButton" style="@style/IconButton" android:src="@drawable/ic_back"
+            android:contentDescription="@string/action_back" />
+        <TextView style="@style/ScreenTitle" android:text="@string/profile_title" />
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="18dp">
+            <LinearLayout style="@style/SectionCard" android:gravity="center_horizontal">
+                <FrameLayout android:layout_width="110dp" android:layout_height="110dp"
+                    android:layout_marginBottom="12dp" android:background="@drawable/bg_avatar">
+                    <TextView android:id="@+id/profileInitials" android:layout_width="match_parent"
+                        android:layout_height="match_parent" android:gravity="center" android:textColor="@color/primary"
+                        android:textSize="33sp" android:textStyle="bold" android:importantForAccessibility="no" />
+                    <ImageView android:id="@+id/profileAvatarImage" android:layout_width="match_parent"
+                        android:layout_height="match_parent" android:scaleType="centerCrop"
+                        android:importantForAccessibility="no" />
+                </FrameLayout>
+                <TextView android:id="@+id/profileEmail" style="@style/Body" android:gravity="center"
+                    android:layout_marginBottom="14dp" />
+                <Button android:id="@+id/chooseAvatar" style="@style/SecondaryButton" android:text="@string/avatar_choose" />
+                <Button android:id="@+id/removeAvatar" style="@style/PlainButton" android:layout_marginTop="4dp"
+                    android:text="@string/avatar_remove" />
+                <TextView style="@style/FieldLabel" android:labelFor="@id/profileName" android:text="@string/auth_name" />
+                <EditText android:id="@+id/profileName" style="@style/FieldInput" android:inputType="textPersonName|textCapWords"
+                    android:maxLength="60" android:autofillHints="personName" />
+                <Button android:id="@+id/saveProfile" style="@style/PrimaryButton" android:layout_marginTop="14dp"
+                    android:text="@string/profile_save" />
+                <ProgressBar android:id="@+id/profileProgress" style="?android:attr/progressBarStyleSmall"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_gravity="center" android:layout_marginTop="10dp" android:visibility="gone" />
+            </LinearLayout>
+            <LinearLayout style="@style/SectionCard" android:layout_marginTop="14dp">
+                <Button android:id="@+id/changePassword" style="@style/SecondaryButton" android:text="@string/profile_change_password" />
+                <Button android:id="@+id/profileSettings" style="@style/SecondaryButton" android:layout_marginTop="10dp"
+                    android:text="@string/profile_settings" />
+                <Button android:id="@+id/signOut" style="@style/PlainButton" android:textColor="@color/danger"
+                    android:layout_marginTop="6dp" android:text="@string/profile_sign_out" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

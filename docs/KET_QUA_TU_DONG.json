@@ -1,0 +1,144 @@
+{
+  "version": "3.0",
+  "verified_at_vietnam": "14/11/2026 14:25",
+  "build": "SUCCESS",
+  "tests": [
+    {
+      "suite": "AccountFlowTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "registrationAndLoginUseTheStoredPasswordAndRememberSession",
+        "profileAvatarAndNewPasswordPersistAndNameAppearsOnHome",
+        "firstAccountClaimsOldCoursesAndASecondAccountCannotReadOrChangeThem",
+        "signedOutUserIsDirectedToLoginFromAnOldNotification"
+      ]
+    },
+    {
+      "suite": "ActivityTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "settingsOpensWithoutPermissions",
+        "examDraftDateSurvivesRecreation",
+        "courseDraftAndTimeSurviveRecreation",
+        "wholeWeekListsSessionsAndKeepsSelectedWeek",
+        "mainSupportsDemoSearchAndExamFilters",
+        "editingImportedCoursePreservesItsCustomReminder"
+      ]
+    },
+    {
+      "suite": "InboxFlowTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "customAlarmPostsOnceAndRemovingHistoryDoesNotReplayIt",
+        "logoutCancelsScheduledAndVisibleNotificationsForThatAccount",
+        "tappingSystemNotificationMarksReadAndCanDeleteIt",
+        "createAndEditReminderFromTheApp"
+      ]
+    },
+    {
+      "suite": "ModernAndroidTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "mainStartsOnAndroid15",
+        "deniedNotificationPermissionIsHandled",
+        "deniedExactAlarmFallsBackWithoutCrash"
+      ]
+    },
+    {
+      "suite": "ReminderTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "courseAndExamHaveSeparateAlarmIdentity",
+        "pastExamNeverSchedules",
+        "editAndDisableDoNotLeaveOldAlarms",
+        "globalSwitchCancelsExistingCourseAndExamAlarms",
+        "openingAppNearClassTimeKeepsReminderAndSchedulesTheFollowingWeek",
+        "resumingDoesNotRepeatDeliveredExam",
+        "outdatedExamReminderIsIgnoredAfterLeadTimeChanges"
+      ]
+    },
+    {
+      "suite": "RepositoryTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "migrationRetainsVersionOneData",
+        "invalidBackupLeavesDatabaseIntact",
+        "backupRoundTrip",
+        "rejectsEmptyTitle",
+        "courseCrudPersistsAfterReopen",
+        "examCrudAndHistoryIndependentFromCourse",
+        "demoIsAtomicAndNeverDuplicates",
+        "rollbackProtectsExistingDataOnInsertFailure",
+        "sortsSessionsAndExcludesSelfInConflictCheck"
+      ]
+    },
+    {
+      "suite": "ScheduleMathTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        "todayReminderInFuture",
+        "sundayReminderForMondayMidnightClass",
+        "mondayStartDoesNotMutateInput",
+        "mappingAndVietnameseSearch",
+        "adjacentClassesAreNotOverlap",
+        "preservesLocalClockAcrossSpringDst",
+        "preservesLocalClockAcrossFallDst",
+        "dstGapDoesNotChangeTheFollowingWeeksRequestedTime",
+        "rejectsInvalidDay",
+        "alreadyDeliveredTriggerMovesToNextWeek",
+        "containmentAndPartialOverlap",
+        "futureWeekChosenAfterLeadHasPassed",
+        "sundayAndYearBoundary"
+      ]
+    }
+  ],
+  "lint": [
+    {
+      "id": "OldTargetApi",
+      "severity": "Warning",
+      "message": "Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details."
+    },
+    {
+      "id": "GradleDependency",
+      "severity": "Warning",
+      "message": "A newer version of `compileSdkVersion` than 35 is available: 36"
+    },
+    {
+      "id": "NewerVersionAvailable",
+      "severity": "Warning",
+      "message": "A newer version of org.robolectric:robolectric than 4.14.1 is available: 4.18"
+    }
+  ],
+  "android_emulator": {
+    "api": 28,
+    "checks": [
+      "Đăng ký bằng giao diện và thấy tên trên trang chính.",
+      "Đọc và lưu ảnh đại diện từ URI, xác nhận ảnh hiện lại trên màn hình chính.",
+      "Tạo lời nhắc từ form và kiểm tra bản ghi SQLite.",
+      "Android hiển thị thông báo thử ngay khi bấm nút.",
+      "Nhận thông báo Android sau 1 phút khi app ở nền.",
+      "Tìm thấy thông báo gửi ngay và gửi sau trong hộp thông báo."
+    ]
+  }
+}

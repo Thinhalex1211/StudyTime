@@ -1,0 +1,37 @@
+<resources>
+    <color name="launcher_background">#3D2E8A</color>
+    <color name="danger">#AB304F</color>
+    <style name="ScreenTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="ScreenTopBar">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">62dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:background">@color/white</item>
+    </style>
+    <style name="SectionCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">18dp</item>
+        <item name="android:background">@drawable/bg_card</item>
+    </style>
+    <style name="PlainButton" parent="SecondaryButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+    </style>
+    <style name="ErrorText" parent="Body">
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textColor">@color/danger</item>
+        <item name="android:accessibilityLiveRegion">polite</item>
+    </style>
+</resources>

@@ -1,0 +1,53 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp" android:focusableInTouchMode="true">
+        <FrameLayout android:id="@+id/authBanner" android:layout_width="match_parent" android:layout_height="158dp"
+            android:layout_marginTop="12dp" android:background="@drawable/bg_account_banner">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+                android:src="@drawable/studytime_account_banner" android:scaleType="centerCrop"
+                android:importantForAccessibility="no" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical|start" android:layout_marginStart="20dp"
+                android:drawableTop="@drawable/ic_logo" android:drawableTint="@color/white"
+                android:drawablePadding="6dp" android:text="@string/app_name" android:textColor="@color/white"
+                android:textSize="27sp" android:textStyle="bold" />
+        </FrameLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:orientation="vertical" android:padding="20dp"
+            android:background="@drawable/bg_card">
+            <TextView android:id="@+id/authTitle" style="@style/ScreenTitle" android:text="@string/auth_login" />
+            <TextView android:id="@+id/authHint" style="@style/Body" android:layout_marginTop="4dp"
+                android:text="@string/auth_login_hint" />
+            <LinearLayout android:id="@+id/authNameGroup" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/FieldLabel" android:labelFor="@id/authName" android:text="@string/auth_name" />
+                <EditText android:id="@+id/authName" style="@style/FieldInput" android:inputType="textPersonName|textCapWords"
+                    android:maxLength="60" android:autofillHints="personName" />
+            </LinearLayout>
+            <TextView style="@style/FieldLabel" android:labelFor="@id/authEmail" android:text="@string/auth_email" />
+            <EditText android:id="@+id/authEmail" style="@style/FieldInput" android:inputType="textEmailAddress"
+                android:maxLength="254" android:autofillHints="emailAddress" />
+            <TextView style="@style/FieldLabel" android:labelFor="@id/authPassword" android:text="@string/auth_password" />
+            <EditText android:id="@+id/authPassword" style="@style/FieldInput" android:inputType="textPassword"
+                android:maxLength="128" android:saveEnabled="false" android:autofillHints="password" />
+            <LinearLayout android:id="@+id/authConfirmGroup" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/FieldLabel" android:labelFor="@id/authConfirm"
+                    android:text="@string/auth_confirm_password" />
+                <EditText android:id="@+id/authConfirm" style="@style/FieldInput" android:inputType="textPassword"
+                    android:maxLength="128" android:saveEnabled="false" android:importantForAutofill="no" />
+            </LinearLayout>
+            <TextView android:id="@+id/authError" style="@style/ErrorText" android:visibility="gone" />
+            <Button android:id="@+id/authSubmit" style="@style/PrimaryButton" android:layout_marginTop="18dp"
+                android:text="@string/auth_login" />
+            <ProgressBar android:id="@+id/authProgress" style="?android:attr/progressBarStyleSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:layout_marginTop="10dp" android:visibility="gone" />
+            <Button android:id="@+id/authOtherMode" style="@style/SecondaryButton"
+                android:layout_marginTop="10dp" android:text="@string/auth_create_account" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,23 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+    android:minHeight="84dp" android:orientation="horizontal" android:gravity="center_vertical"
+    android:paddingStart="14dp" android:paddingTop="10dp" android:paddingBottom="10dp" android:paddingEnd="4dp"
+    android:baselineAligned="false" android:background="@drawable/bg_card" android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground">
+    <ImageView android:layout_width="41dp" android:layout_height="41dp" android:padding="10dp"
+        android:src="@drawable/ic_bell" android:tint="@color/primary" android:background="@drawable/bg_avatar"
+        android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:layout_marginStart="11dp" android:orientation="vertical">
+        <TextView android:id="@+id/inboxRowStatus" style="@style/Body" android:textColor="@color/primary"
+            android:textStyle="bold" android:textSize="11sp" />
+        <TextView android:id="@+id/inboxRowTitle" style="@style/CardTitle" android:layout_marginTop="3dp"
+            android:maxLines="2" android:ellipsize="end" />
+        <TextView android:id="@+id/inboxRowBody" style="@style/Body" android:layout_marginTop="4dp"
+            android:maxLines="2" android:ellipsize="end" />
+        <TextView android:id="@+id/inboxRowTime" style="@style/Body" android:layout_marginTop="4dp"
+            android:textSize="12sp" />
+    </LinearLayout>
+    <ImageButton android:id="@+id/inboxRowMenu" style="@style/IconButton"
+        android:src="@drawable/ic_more" android:contentDescription="@string/action_more" />
+</LinearLayout>

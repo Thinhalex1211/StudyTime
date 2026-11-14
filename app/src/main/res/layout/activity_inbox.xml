@@ -1,0 +1,44 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout style="@style/ScreenTopBar">
+        <ImageButton android:id="@+id/backButton" style="@style/IconButton"
+            android:src="@drawable/ic_back" android:contentDescription="@string/action_back" />
+        <TextView style="@style/ScreenTitle" android:text="@string/inbox_title"
+            android:layout_width="0dp" android:layout_weight="1" />
+        <ImageButton android:id="@+id/inboxSettings" style="@style/IconButton"
+            android:src="@drawable/ic_settings" android:contentDescription="@string/profile_settings" />
+    </LinearLayout>
+
+    <Button android:id="@+id/inboxPermission" style="@style/SecondaryButton" android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp" android:layout_marginTop="12dp" android:minHeight="48dp"
+        android:text="@string/inbox_enable_system" android:visibility="gone" />
+
+    <RadioGroup android:id="@+id/inboxTabs" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingStart="18dp" android:paddingEnd="18dp"
+        android:layout_marginTop="6dp" android:checkedButton="@+id/tabReceived">
+        <RadioButton android:id="@id/tabReceived" android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_weight="1" android:text="@string/inbox_history" android:textColor="@color/ink" />
+        <RadioButton android:id="@+id/tabReminders" android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_weight="1" android:text="@string/inbox_reminders" android:textColor="@color/ink" />
+    </RadioGroup>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/inboxList" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:paddingTop="8dp" android:paddingBottom="6dp"
+            android:paddingStart="18dp" android:paddingEnd="18dp" android:clipToPadding="false" />
+        <LinearLayout android:id="@+id/inboxEmpty" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:padding="26dp" android:gravity="center" android:visibility="gone">
+            <ImageView android:layout_width="54dp" android:layout_height="54dp" android:padding="13dp"
+                android:src="@drawable/ic_bell" android:tint="@color/primary" android:background="@drawable/bg_avatar"
+                android:importantForAccessibility="no" />
+            <TextView android:id="@+id/inboxEmptyTitle" style="@style/CardTitle" android:layout_marginTop="14dp"
+                android:gravity="center" />
+            <TextView android:id="@+id/inboxEmptyNote" style="@style/Body" android:layout_marginTop="6dp"
+                android:gravity="center" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <Button android:id="@+id/addReminder" style="@style/PrimaryButton" android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp" android:layout_marginTop="6dp" android:layout_marginBottom="12dp"
+        android:text="@string/reminder_add" />
+</LinearLayout>

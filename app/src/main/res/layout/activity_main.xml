@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/mainRoot" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="65dp" android:gravity="center_vertical" android:paddingStart="16dp"
+        android:paddingEnd="12dp" android:baselineAligned="false">
+        <LinearLayout android:id="@+id/homeProfile" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:minHeight="56dp" android:layout_weight="1" android:gravity="center_vertical"
+            android:baselineAligned="false" android:background="?android:attr/selectableItemBackground">
+            <FrameLayout android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/bg_avatar">
+                <TextView android:id="@+id/homeInitials" android:layout_width="match_parent"
+                    android:layout_height="match_parent" android:gravity="center" android:textColor="@color/primary"
+                    android:textSize="15sp" android:textStyle="bold" android:importantForAccessibility="no" />
+                <ImageView android:id="@+id/homeAvatarImage" android:layout_width="match_parent"
+                    android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+            </FrameLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="10dp" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/app_name" android:textColor="@color/muted" android:textSize="12sp" />
+                <TextView android:id="@+id/homeName" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="@color/ink" android:textStyle="bold" android:textSize="19sp"
+                    android:maxLines="1" android:ellipsize="end" />
+            </LinearLayout>
+        </LinearLayout>
+        <FrameLayout android:layout_width="48dp" android:layout_height="48dp">
+            <ImageButton android:id="@+id/inboxButton" style="@style/IconButton" android:src="@drawable/ic_bell"
+                android:contentDescription="@string/inbox_title" />
+            <TextView android:id="@+id/inboxBadge" android:layout_width="wrap_content" android:layout_height="19dp"
+                android:minWidth="19dp" android:paddingStart="3dp" android:paddingEnd="3dp"
+                android:layout_gravity="top|end" android:layout_marginTop="2dp" android:layout_marginEnd="2dp"
+                android:gravity="center" android:background="@drawable/bg_unread" android:textColor="@color/white"
+                android:textSize="11sp" android:textStyle="bold" android:visibility="gone" android:importantForAccessibility="no" />
+        </FrameLayout>
+        <ImageButton android:id="@+id/settingsButton" style="@style/IconButton" android:src="@drawable/ic_settings"
+            android:contentDescription="@string/activity_main_6_contentdescription" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/heroCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:padding="18dp" android:orientation="vertical" android:background="@drawable/bg_header" android:focusable="true" android:clickable="true" android:foreground="?android:attr/selectableItemBackground" android:layout_marginStart="18dp" android:layout_marginEnd="18dp">
+        <TextView android:id="@+id/heroLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/activity_main_8_text" android:textColor="#D8D3FF" android:textSize="11sp" android:letterSpacing="0.12" />
+        <TextView android:id="@+id/heroTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="@string/activity_main_9_text" android:textSize="21sp" android:textStyle="bold" android:textColor="@color/white" android:maxLines="2" android:ellipsize="end" />
+        <TextView android:id="@+id/heroDetail" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="@string/activity_main_10_text" android:textSize="13sp" android:textColor="#EFEDFF" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/statsRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="10dp" android:paddingBottom="10dp" android:baselineAligned="false">
+        <TextView android:id="@+id/statCourses" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/activity_main_12_text" android:textSize="12sp" android:textColor="@color/muted" />
+        <TextView android:id="@+id/statExams" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/activity_main_13_text" android:textSize="12sp" android:textColor="@color/teal" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/weekControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="10dp" android:baselineAligned="false">
+        <ImageButton android:id="@+id/prevWeek" style="@style/IconButton" android:src="@drawable/ic_left" android:contentDescription="@string/activity_main_15_contentdescription" />
+        <TextView android:id="@+id/weekLabel" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="@color/ink" android:textStyle="bold" android:textSize="14sp" />
+        <ImageButton android:id="@+id/nextWeek" style="@style/IconButton" android:src="@drawable/ic_right" android:contentDescription="@string/activity_main_17_contentdescription" />
+        <TextView android:id="@+id/todayButton" android:layout_width="wrap_content" android:layout_height="48dp" android:gravity="center" android:text="@string/activity_main_18_text" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/primary" android:background="?android:attr/selectableItemBackground" android:paddingStart="8dp" android:paddingEnd="8dp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/daysRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="15dp" android:paddingEnd="15dp" android:baselineAligned="false" />
+    <EditText android:id="@+id/searchInput" style="@style/FieldInput" android:layout_marginTop="6dp" android:drawableStart="@drawable/ic_search" android:drawablePadding="10dp" android:hint="@string/activity_main_20_hint" android:inputType="text" android:imeOptions="actionSearch" android:visibility="gone" android:maxLength="120" android:importantForAutofill="no" android:layout_marginStart="18dp" android:layout_marginEnd="18dp" />
+    <RadioGroup android:id="@+id/examFilters" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:visibility="gone" android:paddingStart="18dp" android:paddingEnd="18dp">
+        <RadioButton android:id="@+id/filterUpcoming" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/activity_main_22_text" android:textSize="13sp" android:checked="true" />
+        <RadioButton android:id="@+id/filterPast" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/activity_main_23_text" android:textSize="13sp" />
+        <RadioButton android:id="@+id/filterAll" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:text="@string/activity_main_24_text" android:textSize="13sp" />
+    </RadioGroup>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingTop="13dp" android:paddingBottom="10dp" android:paddingStart="22dp" android:paddingEnd="22dp" android:baselineAligned="false">
+        <TextView android:id="@+id/sectionTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/activity_main_26_text" android:textColor="@color/ink" android:textStyle="bold" android:textSize="17sp" />
+        <TextView android:id="@+id/listCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/activity_main_27_text" android:textColor="@color/muted" android:textSize="12sp" />
+        <Button android:id="@+id/weekModeButton" style="@style/SecondaryButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:minHeight="48dp" android:paddingStart="12dp" android:paddingEnd="12dp" android:text="@string/show_week_schedule" android:textSize="13sp" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/mainList" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:paddingBottom="6dp" android:clipToPadding="false" android:paddingStart="18dp" android:paddingEnd="18dp" />
+    <LinearLayout android:id="@+id/emptyState" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center" android:visibility="gone" android:paddingStart="28dp" android:paddingEnd="28dp">
+        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:padding="8dp" android:src="@drawable/ic_calendar" android:tint="@color/primary" android:background="@drawable/bg_pill" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/emptyTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/ink" />
+        <TextView android:id="@+id/emptyDetail" style="@style/Body" android:gravity="center" android:layout_marginTop="6dp" />
+        <TextView android:id="@+id/demoButton" android:layout_width="wrap_content" android:layout_height="48dp" android:gravity="center" android:text="@string/activity_main_33_text" android:textColor="@color/primary" android:textStyle="bold" android:textSize="13sp" android:background="?android:attr/selectableItemBackground" android:paddingStart="12dp" android:paddingEnd="12dp" />
+    </LinearLayout>
+    <Button android:id="@+id/addButton" style="@style/PrimaryButton" android:layout_marginTop="6dp" android:layout_marginBottom="10dp" android:text="@string/activity_main_34_text" android:layout_marginStart="18dp" android:layout_marginEnd="18dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:background="@color/white" android:gravity="center" android:baselineAligned="false">
+        <TextView android:id="@+id/tabWeek" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="64dp" android:layout_weight="1" android:gravity="center" android:drawableTop="@drawable/ic_calendar" android:drawablePadding="4dp" android:text="@string/activity_main_36_text" android:textSize="11sp" android:textColor="@color/muted" android:background="?android:attr/selectableItemBackground" android:paddingTop="8dp" android:paddingBottom="8dp" />
+        <TextView android:id="@+id/tabSubjects" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="64dp" android:layout_weight="1" android:gravity="center" android:drawableTop="@drawable/ic_book" android:drawablePadding="4dp" android:text="@string/activity_main_37_text" android:textSize="11sp" android:textColor="@color/muted" android:background="?android:attr/selectableItemBackground" android:paddingTop="8dp" android:paddingBottom="8dp" />
+        <TextView android:id="@+id/tabExams" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="64dp" android:layout_weight="1" android:gravity="center" android:drawableTop="@drawable/ic_exam" android:drawablePadding="4dp" android:text="@string/activity_main_38_text" android:textSize="11sp" android:textColor="@color/muted" android:background="?android:attr/selectableItemBackground" android:paddingTop="8dp" android:paddingBottom="8dp" />
+    </LinearLayout>
+</LinearLayout>

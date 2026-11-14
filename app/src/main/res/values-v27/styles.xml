@@ -1,0 +1,1 @@
+<resources><style name="Theme.StudyTime" parent="Theme.StudyTime.Base"><item name="android:windowLightNavigationBar">true</item><item name="android:navigationBarColor">@color/white</item></style></resources>

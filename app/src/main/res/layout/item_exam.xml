@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/bg_card" android:padding="16dp" android:orientation="vertical" android:foreground="?android:attr/selectableItemBackground" android:focusable="true" android:clickable="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:baselineAligned="false">
+        <TextView android:id="@+id/examStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:textStyle="bold" android:paddingStart="9dp" android:paddingEnd="9dp" android:paddingTop="5dp" android:paddingBottom="5dp" />
+        <Space android:layout_width="0dp" android:layout_weight="1" android:layout_height="1dp" />
+        <ImageButton android:id="@+id/moreButton" style="@style/IconButton" android:src="@drawable/ic_more" android:contentDescription="@string/item_exam_4_contentdescription" />
+    </LinearLayout>
+    <TextView android:id="@+id/examTitle" style="@style/CardTitle" android:textSize="18sp" />
+    <TextView android:id="@+id/examCourse" style="@style/Body" android:layout_marginTop="5dp" />
+    <TextView android:id="@+id/examWhen" style="@style/Body" android:layout_marginTop="14dp" android:textColor="@color/primary" android:textStyle="bold" />
+    <TextView android:id="@+id/examDetail" style="@style/Body" android:layout_marginTop="7dp" android:textSize="12sp" />
+    <TextView android:id="@+id/examNote" style="@style/Body" android:layout_marginTop="10dp" android:textSize="13sp" />
+</LinearLayout>

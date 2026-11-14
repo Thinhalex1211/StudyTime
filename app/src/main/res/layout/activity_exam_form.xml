@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:background="@color/white" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="10dp" android:baselineAligned="false">
+        <ImageButton android:id="@+id/backButton" style="@style/IconButton" android:src="@drawable/ic_back" android:contentDescription="@string/activity_exam_form_2_contentdescription" />
+        <TextView android:id="@+id/formTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/activity_exam_form_3_text" android:textColor="@color/ink" android:textSize="20sp" android:textStyle="bold" />
+    </LinearLayout>
+    <ScrollView android:id="@+id/formScroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="28dp" android:paddingStart="22dp" android:paddingEnd="22dp">
+            <TextView style="@style/Body" android:layout_marginTop="16dp" android:text="@string/activity_exam_form_6_text" />
+            <TextView style="@style/FieldLabel" android:text="@string/activity_exam_form_7_text" />
+            <EditText android:id="@+id/inputTitle" style="@style/FieldInput" android:hint="@string/activity_exam_form_8_hint" android:maxLength="120" android:inputType="textCapSentences" android:importantForAutofill="no" />
+            <TextView style="@style/FieldLabel" android:text="@string/activity_exam_form_9_text" />
+            <AutoCompleteTextView android:id="@+id/inputCourse" style="@style/FieldInput" android:hint="@string/activity_exam_form_10_hint" android:completionThreshold="1" android:maxLength="120" android:importantForAutofill="no" />
+            <TextView style="@style/FieldLabel" android:text="@string/activity_exam_form_11_text" />
+            <EditText android:id="@+id/inputRoom" style="@style/FieldInput" android:hint="@string/activity_exam_form_12_hint" android:maxLength="80" android:inputType="textCapSentences" android:importantForAutofill="no" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="8dp">
+                    <TextView style="@style/FieldLabel" android:text="@string/activity_exam_form_15_text" />
+                    <Button android:id="@+id/dateButton" style="@style/SecondaryButton" android:text="@string/activity_exam_form_16_text" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="0dp">
+                    <TextView style="@style/FieldLabel" android:text="@string/activity_exam_form_18_text" />
+                    <Button android:id="@+id/timeButton" style="@style/SecondaryButton" android:text="@string/activity_exam_form_19_text" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView style="@style/FieldLabel" android:text="@string/activity_exam_form_20_text" />
+            <Spinner android:id="@+id/inputRemind" android:layout_width="match_parent" android:layout_height="54dp" android:background="@drawable/bg_input" android:contentDescription="@string/activity_exam_form_21_contentdescription" android:paddingStart="12dp" android:paddingEnd="12dp" />
+            <TextView style="@style/FieldLabel" android:text="@string/activity_exam_form_22_text" />
+            <EditText android:id="@+id/inputNote" style="@style/FieldInput" android:singleLine="false" android:minLines="3" android:gravity="top" android:hint="@string/activity_exam_form_23_hint" android:inputType="textMultiLine|textCapSentences" android:maxLength="1000" android:importantForAutofill="no" />
+            <Button android:id="@+id/saveButton" style="@style/PrimaryButton" android:layout_marginTop="26dp" android:text="@string/activity_exam_form_24_text" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
