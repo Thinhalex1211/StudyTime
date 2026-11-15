@@ -30,6 +30,7 @@ public final class AuthActivity extends BaseActivity {
             finish();
             return;
         }
+        com.google.firebase.auth.FirebaseAuth.getInstance().signOut();
         setContentView(R.layout.activity_auth);
         findViewById(R.id.authBanner).setClipToOutline(true);
         name = findViewById(R.id.authName);
