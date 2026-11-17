@@ -239,7 +239,10 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
         values.put("remind_min", course.remindMinutes);
         values.put("color", course.color);
         values.put("note", course.note.trim());
-        return save("courses", course.id, values);
+        long savedId = save("courses", course.id, values);
+        course.id = savedId;
+        FirestoreSync.pushCourse(course); // Đẩy lên Firestore
+        return savedId;
     }
 
     public long saveExam(Exam exam) {
@@ -251,7 +254,10 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
         values.put("note", exam.note.trim());
         values.put("at_ms", exam.atMillis);
         values.put("remind_min", exam.remindMinutes);
-        return save("exams", exam.id, values);
+        long savedId = save("exams", exam.id, values);
+        exam.id = savedId;
+        FirestoreSync.pushExam(exam); // Đẩy lên Firestore
+        return savedId;
     }
 
     long saveReminder(CustomReminder reminder) {
@@ -260,7 +266,10 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
         values.put("title", reminder.title.trim());
         values.put("note", reminder.note.trim());
         values.put("at_ms", reminder.atMillis);
-        return save("custom_reminders", reminder.id, values);
+        long savedId = save("custom_reminders", reminder.id, values);
+        reminder.id = savedId;
+        FirestoreSync.pushReminder(reminder); // Đẩy lên Firestore
+        return savedId;
     }
 
     private long save(String table, long id, ContentValues values) {
@@ -275,9 +284,20 @@ public final class DatabaseHelper extends SQLiteOpenHelper {
         return id;
     }
 
-    public void deleteCourse(long id) { delete("courses", id); }
-    public void deleteExam(long id) { delete("exams", id); }
-    void deleteReminder(long id) { delete("custom_reminders", id); }
+    public void deleteCourse(long id) {
+        delete("courses", id);
+        FirestoreSync.deleteItem("courses", id);
+    }
+
+    public void deleteExam(long id) {
+        delete("exams", id);
+        FirestoreSync.deleteItem("exams", id);
+    }
+
+    void deleteReminder(long id) {
+        delete("custom_reminders", id);
+        FirestoreSync.deleteItem("custom_reminders", id);
+    }
     void deleteInboxItem(long id) { delete("inbox", id); }
 
     private void delete(String table, long id) {

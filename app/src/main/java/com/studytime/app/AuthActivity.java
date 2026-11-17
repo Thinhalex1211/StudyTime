@@ -111,6 +111,12 @@ public final class AuthActivity extends BaseActivity {
                 runOnUiThread(() -> showError(getString(R.string.auth_invalid)));
                 return;
             }
+            try (DatabaseHelper dbHelper = new DatabaseHelper(getApplicationContext(), account.id)) {
+                FirestoreSync.pullAllToLocal(dbHelper);
+            } catch (Exception syncError) {
+                runOnUiThread(() -> showError("Không thể đồng bộ dữ liệu: " + syncError.getMessage()));
+                return;
+            }
             runOnUiThread(() -> acceptAccount(account));
         });
     }
