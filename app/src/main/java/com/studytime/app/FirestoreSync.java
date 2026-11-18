@@ -22,7 +22,7 @@ public final class FirestoreSync {
         return FirebaseFirestore.getInstance().collection("users").document(user.getUid());
     }
 
-    // --- 1. ĐẨY DỮ LIỆU LÊN FIRESTORE (PUSH) ---
+
 
     public static void pushCourse(Course c) {
         DocumentReference doc = userDoc();
@@ -73,7 +73,7 @@ public final class FirestoreSync {
         doc.collection(collection).document(String.valueOf(id)).delete();
     }
 
-    // --- 2. KÉO TOÀN BỘ DỮ LIỆU TỪ FIRESTORE VỀ SQLITE (PULL) ---
+
 
     public static void pullAllToLocal(DatabaseHelper helper) throws Exception {
         DocumentReference doc = userDoc();
