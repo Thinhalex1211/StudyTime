@@ -49,20 +49,17 @@ final class AccountStore implements AutoCloseable {
 
         String rawPassword = new String(password);
         try {
-            //  Create an account on Firebase Authentication
             AuthResult result = Tasks.await(auth.createUserWithEmailAndPassword(cleanEmail, rawPassword));
             FirebaseUser user = result.getUser();
             if (user == null) {
                 throw new IllegalStateException("Không thể khởi tạo người dùng trên Firebase.");
             }
 
-            //  Update display name in Firebase Auth
             UserProfileChangeRequest profileUpdates = new UserProfileChangeRequest.Builder()
                     .setDisplayName(cleanName)
                     .build();
             Tasks.await(user.updateProfile(profileUpdates));
 
-            // Save profile information to Cloud Firestore
             Map<String, Object> userDoc = new HashMap<>();
             userDoc.put("uid", user.getUid());
             userDoc.put("display_name", cleanName);
@@ -70,7 +67,6 @@ final class AccountStore implements AutoCloseable {
             userDoc.put("created_at", System.currentTimeMillis());
             Tasks.await(firestore.collection(USERS_COLLECTION).document(user.getUid()).set(userDoc));
 
-            //  Synchronize with the local SQLite database to retrieve the long-type ID used for class schedules/exams.
             return upsertLocalAccount(cleanName, cleanEmail, password, null);
 
         } catch (ExecutionException e) {
@@ -102,14 +98,12 @@ final class AccountStore implements AutoCloseable {
         String rawPassword = new String(password);
 
         try {
-            // Sign in via Firebase Authentication
             AuthResult result = Tasks.await(auth.signInWithEmailAndPassword(cleanEmail, rawPassword));
             FirebaseUser user = result.getUser();
             if (user == null) {
                 return null;
             }
 
-            // Retrieve the display name and avatar from Cloud Firestore (if available)
             String displayName = user.getDisplayName();
             byte[] avatarBytes = null;
 
@@ -132,7 +126,6 @@ final class AccountStore implements AutoCloseable {
                 displayName = at > 0 ? cleanEmail.substring(0, at) : "Sinh viên";
             }
 
-            // Synchronize to local SQLite and return the Account
             return upsertLocalAccount(displayName, cleanEmail, password, avatarBytes);
 
         } catch (ExecutionException e) {
@@ -163,7 +156,7 @@ final class AccountStore implements AutoCloseable {
     void updateProfile(long id, String name, byte[] avatar) {
         String cleanName = validateName(name);
 
-        // 1. Cập nhật trên Firebase Auth & Cloud Firestore
+
         FirebaseUser user = auth.getCurrentUser();
         if (user != null) {
             try {
@@ -181,7 +174,6 @@ final class AccountStore implements AutoCloseable {
             }
         }
 
-        // 2. Cập nhật SQLite cục bộ
         ContentValues values = new ContentValues();
         values.put("display_name", cleanName);
         values.put("avatar", avatar);
@@ -202,7 +194,7 @@ final class AccountStore implements AutoCloseable {
         }
 
         try {
-            // 1. Xác thực lại mật khẩu cũ trên Firebase và cập nhật mật khẩu mới
+
             AuthCredential credential = EmailAuthProvider.getCredential(user.getEmail(), new String(oldPassword));
             Tasks.await(user.reauthenticate(credential));
             Tasks.await(user.updatePassword(new String(newPassword)));
@@ -217,7 +209,7 @@ final class AccountStore implements AutoCloseable {
             throw new RuntimeException(e);
         }
 
-        // 2. Cập nhật lại hash trong SQLite cục bộ
+
         byte[] salt = Passwords.newSalt();
         byte[] newHash = Passwords.hash(newPassword, salt, Passwords.ITERATIONS);
         try {
