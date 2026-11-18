@@ -76,6 +76,7 @@ final class AccountStore implements AutoCloseable {
                 if ("ERROR_EMAIL_ALREADY_IN_USE".equals(code)) {
                     throw new IllegalArgumentException("Email này đã được đăng ký trên hệ thống.");
                 }
+
                 if ("ERROR_INVALID_EMAIL".equals(code)) {
                     throw new IllegalArgumentException("Nhập địa chỉ email hợp lệ.");
                 }
