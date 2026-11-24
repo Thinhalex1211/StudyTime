@@ -73,8 +73,6 @@ public final class FirestoreSync {
         doc.collection(collection).document(String.valueOf(id)).delete();
     }
 
-
-
     public static void pullAllToLocal(DatabaseHelper helper) throws Exception {
         DocumentReference doc = userDoc();
         if (doc == null) return;
@@ -83,7 +81,7 @@ public final class FirestoreSync {
         QuerySnapshot examsSnap = Tasks.await(doc.collection("exams").get());
         QuerySnapshot remindersSnap = Tasks.await(doc.collection("custom_reminders").get());
 
-        // Nếu tài khoản trên cloud chưa có dữ liệu nhưng dưới máy đã có sẵn, đẩy dữ liệu dưới máy lên
+
         if (coursesSnap.isEmpty() && examsSnap.isEmpty() && remindersSnap.isEmpty()) {
             for (Course c : helper.getCourses()) pushCourse(c);
             for (Exam e : helper.getExams()) pushExam(e);
